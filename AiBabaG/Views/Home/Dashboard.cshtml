@@ -1,0 +1,190 @@
+@model AiBabaG.Models.DashboardVm
+@{
+    ViewData["Title"] = $"{Model.User.Name}'s Cosmic Reading";
+    var astro = Model.Report.Astro;
+    var domains = new[] {
+        Model.Report.Career, Model.Report.Health, Model.Report.Wealth,
+        Model.Report.Education, Model.Report.Relationships, Model.Report.Growth,
+        Model.Report.Travel, Model.Report.Family
+    };
+}
+
+<section class="dash-hero">
+    <div class="container dash-hero-grid">
+        <div>
+            <span class="kicker">Your cosmic profile</span>
+            <h1>
+                Namaste @Model.User.Name <span class="wave">👋</span>
+            </h1>
+            <p class="dash-sub">
+                You are a <strong>@astro.ZodiacSign @astro.ZodiacEmoji</strong>
+                ruled by <strong>@astro.RulingPlanet</strong>,
+                Element <strong>@astro.Element</strong>,
+                Chinese zodiac <strong>@astro.ChineseZodiac</strong>,
+                Life Path <strong>@astro.LifePathNumber</strong>.
+            </p>
+
+            <div class="streak-row">
+                <div class="chip">🔥 Streak: <b>@Model.User.VisitStreak</b> day(s)</div>
+                <div class="chip">🗨️ Chats with Baba: <b>@Model.User.TotalChats</b></div>
+                <div class="chip">📅 @astro.DaysAlive.ToString("N0") days alive</div>
+                <div class="chip">💓 ~@astro.HeartbeatsApprox.ToString("N0")k heartbeats</div>
+            </div>
+        </div>
+
+        <div class="vibes-card">
+            <div class="vibes-line"><span>Lucky color</span><b>@astro.LuckyColor</b></div>
+            <div class="vibes-line"><span>Lucky day</span><b>@astro.LuckyDay</b></div>
+            <div class="vibes-line"><span>Lucky number</span><b>@astro.LuckyNumber</b></div>
+            <div class="vibes-line"><span>Modality</span><b>@astro.Modality</b></div>
+            <div class="vibe-quote">"@astro.SoulVibe"</div>
+        </div>
+    </div>
+</section>
+
+<section class="container daily-section">
+    <div class="daily-card roast">
+        <h3>😂 Today's Roast</h3>
+        <p>@Model.Report.DailyRoast</p>
+    </div>
+    <div class="daily-card advice">
+        <h3>🪔 Today's Advice</h3>
+        <p>@Model.Report.DailyAdvice</p>
+    </div>
+    <div class="daily-card mantra">
+        <h3>🕉️ Today's Mantra</h3>
+        <p>@Model.Report.DailyMantra</p>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="sec-title">🔮 Your Future, domain by domain</h2>
+    <div class="domain-grid">
+        @foreach (var d in domains)
+        {
+            <article class="domain-card">
+                <header>
+                    <span class="d-emoji">@d.Emoji</span>
+                    <h3>@d.Domain</h3>
+                    <span class="d-score" title="Cosmic score">@d.Score</span>
+                </header>
+                <div class="bar"><span style="width:@(d.Score)%"></span></div>
+                <h4>@d.Headline</h4>
+                <p>@d.Detail</p>
+                <div class="forecast">
+                    <strong>🔭 Forecast:</strong> @d.FutureForecast
+                </div>
+                <div class="funny-tip">💡 @d.FunnyTip</div>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="container twins-section">
+    <h2 class="sec-title">✨ Famous twins — born on @Model.User.BirthDate.ToString("MMMM d")</h2>
+    <p class="muted">Live from Wikipedia. People who share your exact birthday (any year).</p>
+    @if (Model.Report.FamousTwins.Count == 0)
+    {
+        <div class="empty">Baba couldn't reach Wikipedia just now. Try refreshing in a minute. 🌐</div>
+    }
+    else
+    {
+        <div class="twins-grid">
+            @foreach (var p in Model.Report.FamousTwins)
+            {
+                <a class="twin-card" href="@(p.WikipediaUrl ?? "#")" target="_blank" rel="noopener noreferrer">
+                    <div class="twin-img">
+                        @if (!string.IsNullOrEmpty(p.ImageUrl))
+                        {
+                            <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" />
+                        }
+                        else
+                        {
+                            <span class="twin-fallback">@(p.Name.Length > 0 ? p.Name[0].ToString() : "?")</span>
+                        }
+                    </div>
+                    <div class="twin-body">
+                        <h4>@p.Name</h4>
+                        @if (p.BirthYear > 0)
+                        {
+                            <div class="twin-year">b. @p.BirthYear</div>
+                        }
+                        @if (!string.IsNullOrEmpty(p.Description))
+                        {
+                            <p>@p.Description</p>
+                        }
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</section>
+
+<section class="container fun-facts">
+    <h2 class="sec-title">🌌 Fun facts about you</h2>
+    <ul class="fun-list">
+        @foreach (var f in Model.Report.FunFacts)
+        {
+            <li>@f</li>
+        }
+    </ul>
+</section>
+
+<section class="container chat-section" id="chat">
+    <h2 class="sec-title">🗣️ Chat with AI Baba</h2>
+    <p class="muted">Ask anything — career, crush, money, health, exams, future, family. Baba sips chai and replies. 🍵</p>
+
+    <div class="chat-box" id="chatBox" data-user-id="@Model.User.Id">
+        <div class="messages" id="messages">
+            <div class="msg baba">
+                <div class="bubble">
+                    🙏 Pranam @Model.User.Name-ji. Baba sees a @astro.ZodiacSign with @astro.RulingPlanet rising energy.
+                    What shall we discuss today? Career, love, money, health, study, family, travel — pick a lane.
+                </div>
+            </div>
+            @foreach (var m in Model.RecentMessages)
+            {
+                <div class="msg @(m.Role == AiBabaG.Models.ChatRole.User ? "user" : "baba")">
+                    <div class="bubble">@m.Content</div>
+                </div>
+            }
+        </div>
+
+        <form id="chatForm" class="chat-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="UserProfileId" value="@Model.User.Id" />
+            <input type="text" name="Message" id="chatInput" placeholder="Ask Baba anything... e.g. 'Will I get the promotion?'" autocomplete="off" maxlength="500" required />
+            <button type="submit" id="chatSend">
+                <span class="send-text">Send</span>
+                <span class="send-icon">🔮</span>
+            </button>
+        </form>
+
+        <div class="chat-suggestions">
+            <button type="button" data-q="What does my career look like next year?">💼 Career?</button>
+            <button type="button" data-q="Tell me about my love life">💞 Love?</button>
+            <button type="button" data-q="Any money advice for me?">💰 Money?</button>
+            <button type="button" data-q="How is my health going?">🧘 Health?</button>
+            <button type="button" data-q="What should I study next?">📚 Study?</button>
+            <button type="button" data-q="Roast me, Baba">😂 Roast me</button>
+        </div>
+    </div>
+</section>
+
+<section class="container share-section">
+    <h2 class="sec-title">📸 Share your reading</h2>
+    <button id="shareBtn" class="cta secondary">Copy a sharable summary</button>
+    <a asp-controller="Home" asp-action="Reset" class="reset-link">↺ Reset and try with a different birthday</a>
+</section>
+
+@section Scripts {
+    <script>
+      window.AIBABA = {
+        userId: @Model.User.Id,
+        name: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.User.Name)),
+        zodiac: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(astro.ZodiacSign + " " + astro.ZodiacEmoji)),
+        antiForgery: document.querySelector('#chatForm input[name="__RequestVerificationToken"]').value
+      };
+    </script>
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,60 @@
+﻿@{
+    var title = ViewData["Title"] as string;
+    var pageTitle = string.IsNullOrEmpty(title) ? "AI Baba's Crystal Ball | aibabag.com" : $"{title} – AI Baba 🔮";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a0b2e" />
+    <meta name="description" content="AI Baba's Crystal Ball — fun, AI-powered astrology insights from your birth date. Career, love, money, health, education and more. Talk to the cosmos at aibabag.com." />
+    <meta property="og:title" content="AI Baba's Crystal Ball" />
+    <meta property="og:description" content="Tell Baba your birth date. Get a funny, eerily-accurate cosmic reading + chat with the crystal ball." />
+    <meta property="og:type" content="website" />
+    <title>@pageTitle</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔮%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+    </div>
+
+    <header class="site-header">
+        <div class="container nav-row">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-icon">🔮</span>
+                <span class="brand-name">AI <em>Baba</em></span>
+                <span class="brand-domain">aibabag.com</span>
+            </a>
+            <nav class="nav">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <a asp-controller="Home" asp-action="About">About</a>
+                <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                Made with chai, code & cosmic dust ☕✨ &middot;
+                <a asp-controller="Home" asp-action="Privacy">Privacy</a> &middot;
+                <a asp-controller="Home" asp-action="About">About</a>
+            </p>
+            <p class="tiny">For entertainment only. AI Baba is not a doctor, lawyer, or financial advisor. Vibes only. 🌙</p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

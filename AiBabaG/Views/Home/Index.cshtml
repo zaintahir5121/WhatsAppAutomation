@@ -1,0 +1,115 @@
+﻿@model AiBabaG.Models.CrystalBallInputVm
+@{
+    ViewData["Title"] = "Talk to the Crystal Ball";
+}
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <span class="kicker">aibabag.com · AI + Astro</span>
+            <h1 class="hero-title">
+                Tell <em>AI Baba</em> your birthday.<br />
+                Get your <span class="grad">cosmic chai-gossip</span> 🍵
+            </h1>
+            <p class="hero-sub">
+                Career, love, money, health, education, family, travel — Baba reads it all
+                from your birth date. Plus the famous people born on the same day as you.
+                Then you can <strong>chat</strong> with the crystal ball.
+            </p>
+            <ul class="hero-bullets">
+                <li>🔮 Live chat with Baba (your secrets stay in SQLite, on your server)</li>
+                <li>🌟 Famous birthday-twins fetched fresh from Wikipedia</li>
+                <li>🪐 Vedic + Western + Numerology vibes — slightly funny, mostly kind</li>
+                <li>🔥 Daily streak so you come back every day for a new roast</li>
+            </ul>
+        </div>
+
+        <div class="hero-ball-wrap">
+            <div class="crystal-ball" aria-hidden="true">
+                <span class="ball-glow"></span>
+                <span class="ball-emoji">🔮</span>
+                <span class="ball-stand"></span>
+                <span class="smoke smoke-1"></span>
+                <span class="smoke smoke-2"></span>
+                <span class="smoke smoke-3"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="form-section">
+    <div class="container">
+        <div class="form-card">
+            <h2>👁️ Step into Baba's hut</h2>
+            <p class="muted">No login. No password. Baba only needs your birthday.</p>
+
+            <form asp-controller="Home" asp-action="Index" method="post" class="baba-form" novalidate>
+                @Html.AntiForgeryToken()
+                <div class="row">
+                    <div class="field col-2">
+                        <label asp-for="Name">Your name</label>
+                        <input asp-for="Name" placeholder="e.g. Aarav, Priya, Rahul..." autocomplete="given-name" required />
+                        <span asp-validation-for="Name" class="error"></span>
+                    </div>
+                    <div class="field col-2">
+                        <label asp-for="BirthDate">Birth date</label>
+                        <input asp-for="BirthDate" type="date" required />
+                        <span asp-validation-for="BirthDate" class="error"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="field col-3">
+                        <label asp-for="BirthTime">Birth time <span class="opt">(optional)</span></label>
+                        <input asp-for="BirthTime" type="time" />
+                    </div>
+                    <div class="field col-3">
+                        <label asp-for="BirthPlace">Birth place <span class="opt">(optional)</span></label>
+                        <input asp-for="BirthPlace" placeholder="City, Country" />
+                    </div>
+                    <div class="field col-3">
+                        <label asp-for="Gender">Gender <span class="opt">(optional)</span></label>
+                        <select asp-for="Gender">
+                            <option value="">Prefer not to say</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="cta">
+                    <span>🔮 Read My Stars</span>
+                </button>
+                <p class="tiny">By continuing, Baba will store your birth date in this app's SQLite database.
+                Stars don't gossip — neither does Baba.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="features container">
+    <div class="feature">
+        <h3>💼 Career & Growth</h3>
+        <p>Where your <em>Saturn</em> is hustling and your <em>Mars</em> is firing.</p>
+    </div>
+    <div class="feature">
+        <h3>💞 Relationships</h3>
+        <p>Who's your peace, who's your chaos — and who you should text back.</p>
+    </div>
+    <div class="feature">
+        <h3>💰 Money & Wealth</h3>
+        <p>Lakshmi-Saturn timing for big purchases, side hustles & SIPs.</p>
+    </div>
+    <div class="feature">
+        <h3>🧘 Health & Vibe</h3>
+        <p>Your element-based body type and what your stars whisper about it.</p>
+    </div>
+    <div class="feature">
+        <h3>📚 Education</h3>
+        <p>How you learn best, what to study next, when a mentor shows up.</p>
+    </div>
+    <div class="feature">
+        <h3>✨ Famous Twins</h3>
+        <p>Live from Wikipedia — humans who share your exact birthday.</p>
+    </div>
+</section>
+

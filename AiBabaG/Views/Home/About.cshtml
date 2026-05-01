@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "About AI Baba";
+}
+<section class="container about-section">
+    <h1>About AI Baba 🔮</h1>
+    <p>
+        AI Baba is a fun blend of <strong>open-source AI</strong> + <strong>astrology</strong> +
+        <strong>numerology</strong>. You give your birth date, Baba reads the cosmic tea leaves and
+        gives you a witty, kind, slightly cheeky reading covering career, love, money, health, education,
+        family, travel and personal growth.
+    </p>
+    <h2>How does it work?</h2>
+    <ol>
+        <li><strong>You enter your birth date.</strong> Baba calculates your Western sign, Chinese zodiac, life path, ruling planet and element.</li>
+        <li><strong>Famous birthday twins</strong> are pulled live from Wikipedia's open API and cached in SQLite.</li>
+        <li><strong>You chat with Baba.</strong> By default a built-in conversational template engine answers. You can switch to a local open-source LLM like Llama 3 / Mistral via Ollama by editing <code>appsettings.json</code>.</li>
+        <li><strong>Streaks</strong> reward you for coming back daily — every day Baba has a fresh roast, advice and mantra for you.</li>
+    </ol>
+    <h2>Tech stack</h2>
+    <ul>
+        <li>ASP.NET Core 8 MVC</li>
+        <li>Entity Framework Core + SQLite</li>
+        <li>Wikipedia REST API for famous people (no API key needed)</li>
+        <li>Pluggable LLM provider: <code>template</code> (offline) / <code>ollama</code> / <code>openai-compatible</code></li>
+        <li>Designed for IIS deployment on Windows Server</li>
+    </ul>
+    <p class="muted">For entertainment only. No medical, legal or financial advice. Stay grounded. 🌱</p>
+</section>

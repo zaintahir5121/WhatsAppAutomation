@@ -1,0 +1,13 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "The stars hiccupped";
+}
+<section class="container about-section">
+    <h1>🌌 Oops, the stars hiccupped</h1>
+    <p>Baba spilled chai on the keyboard. Try again in a moment.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="muted"><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+    }
+    <p><a asp-controller="Home" asp-action="Index" class="cta secondary">↺ Back to the crystal ball</a></p>
+</section>
