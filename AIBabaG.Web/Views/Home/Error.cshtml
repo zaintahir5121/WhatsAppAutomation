@@ -1,0 +1,12 @@
+@model AIBabaG.Web.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+<main style="width:min(760px,92vw);margin:48px auto;color:#fff;font-family:Inter,sans-serif;">
+    <h1>Something went cosmic-wrong.</h1>
+    <p>Please refresh the page and try again.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p><strong>Request ID:</strong> @Model.RequestId</p>
+    }
+</main>
