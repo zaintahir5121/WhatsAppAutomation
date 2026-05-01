@@ -1,0 +1,37 @@
+@model AiBabaG.Models.BirthdayInputVm
+@{
+    ViewData["Title"] = "One last thing — your birthday";
+}
+<section class="form-section">
+    <div class="container">
+        <div class="form-card">
+            <h2>🌙 One small thing, beta</h2>
+            <p class="muted">Google didn't share your birthday with us — Baba needs the exact day to read your stars.</p>
+
+            <form asp-controller="Account" asp-action="Birthday" method="post" class="baba-form" novalidate>
+                @Html.AntiForgeryToken()
+                <div class="row">
+                    <div class="field col-2">
+                        <label asp-for="BirthDate">Birth date</label>
+                        <input asp-for="BirthDate" type="date" required />
+                        <span asp-validation-for="BirthDate" class="error"></span>
+                    </div>
+                    <div class="field col-2">
+                        <label asp-for="BirthTime">Birth time <span class="opt">(optional)</span></label>
+                        <input asp-for="BirthTime" type="time" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="field col-1">
+                        <label asp-for="BirthPlace">Birth place <span class="opt">(optional)</span></label>
+                        <input asp-for="BirthPlace" placeholder="City, Country" />
+                    </div>
+                </div>
+                <button type="submit" class="cta">
+                    <span>🔮 Read My Stars</span>
+                </button>
+                <p class="tiny">Stored in this app's SQLite DB on this server only.</p>
+            </form>
+        </div>
+    </div>
+</section>

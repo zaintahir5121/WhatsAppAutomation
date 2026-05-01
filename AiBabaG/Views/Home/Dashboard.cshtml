@@ -7,12 +7,14 @@
         Model.Report.Education, Model.Report.Relationships, Model.Report.Growth,
         Model.Report.Travel, Model.Report.Family
     };
+    var sourceBadge = Model.ReadingSource == "llm" ? "AI-generated" : "Cosmic template";
+    var sourceClass = Model.ReadingSource == "llm" ? "src-llm" : "src-tpl";
 }
 
 <section class="dash-hero">
     <div class="container dash-hero-grid">
         <div>
-            <span class="kicker">Your cosmic profile</span>
+            <span class="kicker">Your cosmic profile · <span class="src-pill @sourceClass">@sourceBadge</span></span>
             <h1>
                 Namaste @Model.User.Name <span class="wave">👋</span>
             </h1>
@@ -30,6 +32,17 @@
                 <div class="chip">📅 @astro.DaysAlive.ToString("N0") days alive</div>
                 <div class="chip">💓 ~@astro.HeartbeatsApprox.ToString("N0")k heartbeats</div>
             </div>
+
+            <div class="voice-row">
+                <button id="readAllBtn" class="cta secondary voice-cta" type="button">
+                    🔊 <span>Let Baba speak my reading</span>
+                </button>
+                <button id="stopSpeakBtn" class="ghost-btn" type="button">⏹ Stop</button>
+                <form asp-controller="Home" asp-action="RegenerateReading" method="post" class="inline-form">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="ghost-btn">↻ Regenerate today's reading</button>
+                </form>
+            </div>
         </div>
 
         <div class="vibes-card">
@@ -43,15 +56,15 @@
 </section>
 
 <section class="container daily-section">
-    <div class="daily-card roast">
+    <div class="daily-card roast" data-speak="@Model.Report.DailyRoast">
         <h3>😂 Today's Roast</h3>
         <p>@Model.Report.DailyRoast</p>
     </div>
-    <div class="daily-card advice">
+    <div class="daily-card advice" data-speak="@Model.Report.DailyAdvice">
         <h3>🪔 Today's Advice</h3>
         <p>@Model.Report.DailyAdvice</p>
     </div>
-    <div class="daily-card mantra">
+    <div class="daily-card mantra" data-speak="@Model.Report.DailyMantra">
         <h3>🕉️ Today's Mantra</h3>
         <p>@Model.Report.DailyMantra</p>
     </div>
@@ -62,11 +75,12 @@
     <div class="domain-grid">
         @foreach (var d in domains)
         {
-            <article class="domain-card">
+            <article class="domain-card" data-speak="@d.Headline. @d.Detail. @d.FutureForecast">
                 <header>
                     <span class="d-emoji">@d.Emoji</span>
                     <h3>@d.Domain</h3>
                     <span class="d-score" title="Cosmic score">@d.Score</span>
+                    <button class="speak-btn" type="button" title="Speak this card" aria-label="Speak this card">🔊</button>
                 </header>
                 <div class="bar"><span style="width:@(d.Score)%"></span></div>
                 <h4>@d.Headline</h4>
@@ -81,7 +95,7 @@
 </section>
 
 <section class="container twins-section">
-    <h2 class="sec-title">✨ Famous twins — born on @Model.User.BirthDate.ToString("MMMM d")</h2>
+    <h2 class="sec-title">✨ Famous twins — born on @(Model.User.BirthDate?.ToString("MMMM d"))</h2>
     <p class="muted">Live from Wikipedia. People who share your exact birthday (any year).</p>
     @if (Model.Report.FamousTwins.Count == 0)
     {
@@ -132,12 +146,12 @@
 
 <section class="container chat-section" id="chat">
     <h2 class="sec-title">🗣️ Chat with AI Baba</h2>
-    <p class="muted">Ask anything — career, crush, money, health, exams, future, family. Baba sips chai and replies. 🍵</p>
+    <p class="muted">Ask anything — career, crush, money, health, exams, future, family. Speak or type. Baba sips chai and replies. 🍵</p>
 
-    <div class="chat-box" id="chatBox" data-user-id="@Model.User.Id">
+    <div class="chat-box" id="chatBox">
         <div class="messages" id="messages">
             <div class="msg baba">
-                <div class="bubble">
+                <div class="bubble" data-speak="Pranam @Model.User.Name ji. Baba sees a @astro.ZodiacSign with @astro.RulingPlanet rising energy. What shall we discuss today?">
                     🙏 Pranam @Model.User.Name-ji. Baba sees a @astro.ZodiacSign with @astro.RulingPlanet rising energy.
                     What shall we discuss today? Career, love, money, health, study, family, travel — pick a lane.
                 </div>
@@ -152,8 +166,12 @@
 
         <form id="chatForm" class="chat-form">
             @Html.AntiForgeryToken()
-            <input type="hidden" name="UserProfileId" value="@Model.User.Id" />
-            <input type="text" name="Message" id="chatInput" placeholder="Ask Baba anything... e.g. 'Will I get the promotion?'" autocomplete="off" maxlength="500" required />
+            <button type="button" id="micBtn" class="mic-btn" title="Hold to talk to Baba" aria-label="Microphone">🎤</button>
+            <input type="text" name="Message" id="chatInput" placeholder="Ask Baba anything... or tap 🎤 to speak" autocomplete="off" maxlength="500" required />
+            <label class="autospeak">
+                <input type="checkbox" id="autoSpeak" checked />
+                <span>Speak replies</span>
+            </label>
             <button type="submit" id="chatSend">
                 <span class="send-text">Send</span>
                 <span class="send-icon">🔮</span>
@@ -173,8 +191,11 @@
 
 <section class="container share-section">
     <h2 class="sec-title">📸 Share your reading</h2>
-    <button id="shareBtn" class="cta secondary">Copy a sharable summary</button>
-    <a asp-controller="Home" asp-action="Reset" class="reset-link">↺ Reset and try with a different birthday</a>
+    <button id="shareBtn" class="cta secondary" type="button">Copy a sharable summary</button>
+    <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="reset-link">↺ Sign out</button>
+    </form>
 </section>
 
 @section Scripts {
@@ -186,5 +207,6 @@
         antiForgery: document.querySelector('#chatForm input[name="__RequestVerificationToken"]').value
       };
     </script>
+    <script src="~/js/voice.js" asp-append-version="true"></script>
     <script src="~/js/chat.js" asp-append-version="true"></script>
 }

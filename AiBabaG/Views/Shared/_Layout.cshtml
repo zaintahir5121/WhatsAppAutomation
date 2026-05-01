@@ -32,9 +32,31 @@
                 <span class="brand-domain">aibabag.com</span>
             </a>
             <nav class="nav">
-                <a asp-controller="Home" asp-action="Index">Home</a>
                 <a asp-controller="Home" asp-action="About">About</a>
                 <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    var avatar = User.FindFirst("aibaba.avatar")?.Value;
+                    var name = User.Identity.Name ?? "You";
+                    <a asp-controller="Home" asp-action="Dashboard" class="me-link" title="@name">
+                        @if (!string.IsNullOrEmpty(avatar))
+                        {
+                            <img src="@avatar" alt="@name" referrerpolicy="no-referrer" />
+                        }
+                        else
+                        {
+                            <span class="avatar-fallback">@(name.Length > 0 ? name[0].ToString() : "?")</span>
+                        }
+                    </a>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="link-btn">Sign out</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="signin-mini">Sign in</a>
+                }
             </nav>
         </div>
     </header>

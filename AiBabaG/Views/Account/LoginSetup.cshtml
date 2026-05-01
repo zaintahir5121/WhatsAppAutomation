@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Setup needed — Google sign-in";
+    Layout = "_Layout";
+}
+<section class="container about-section">
+    <h1>🔧 Almost there</h1>
+    <p>Google sign-in isn't configured yet on this server. Add your OAuth credentials to <code>appsettings.json</code> (or environment variables) and restart the app.</p>
+
+    <h2>1) Create a Google OAuth Client</h2>
+    <ol>
+        <li>Go to <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console → Credentials</a>.</li>
+        <li>Create an <strong>OAuth 2.0 Client ID</strong> of type <strong>Web application</strong>.</li>
+        <li>Authorized redirect URI: <code>https://aibabag.com/signin-google</code> (and <code>http://localhost:5000/signin-google</code> for local dev).</li>
+        <li>In <strong>OAuth consent screen → Scopes</strong>, add <code>auth/user.birthday.read</code> and <code>auth/user.gender.read</code>.</li>
+    </ol>
+
+    <h2>2) Save credentials</h2>
+    <p>Drop them into <code>appsettings.json</code>:</p>
+    <pre><code>"Authentication": {
+  "Google": {
+    "ClientId": "YOUR_CLIENT_ID",
+    "ClientSecret": "YOUR_CLIENT_SECRET"
+  }
+}</code></pre>
+
+    <p>Or set env vars on your IIS app pool:</p>
+    <pre><code>Authentication__Google__ClientId=...
+Authentication__Google__ClientSecret=...</code></pre>
+
+    <p class="muted">Restart the app and refresh — the "Continue with Google" button will become live.</p>
+</section>

@@ -7,11 +7,24 @@ public class UserProfile
     public int Id { get; set; }
 
     [Required]
-    [StringLength(60)]
-    public string Name { get; set; } = string.Empty;
+    [StringLength(120)]
+    public string Email { get; set; } = string.Empty;
 
     [Required]
-    public DateTime BirthDate { get; set; }
+    [StringLength(120)]
+    public string GoogleId { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(80)]
+    public string Name { get; set; } = string.Empty;
+
+    [StringLength(400)]
+    public string? AvatarUrl { get; set; }
+
+    [StringLength(8)]
+    public string? Locale { get; set; }
+
+    public DateTime? BirthDate { get; set; }
 
     public TimeSpan? BirthTime { get; set; }
 
@@ -22,11 +35,8 @@ public class UserProfile
     public string? Gender { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
     public DateTime LastVisitAt { get; set; } = DateTime.UtcNow;
-
     public int VisitStreak { get; set; } = 1;
-
     public int TotalChats { get; set; }
 
     public List<ChatMessage> Messages { get; set; } = new();
