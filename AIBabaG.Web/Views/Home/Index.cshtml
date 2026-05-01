@@ -1,0 +1,219 @@
+@model AIBabaG.Web.ViewModels.CosmicExperienceViewModel?
+@{
+    ViewData["Title"] = "AI-BABA-G | Decode Your Cosmic Blueprint";
+    var authError = TempData["AuthError"] as string;
+}
+
+<div class="app-shell" id="appShell">
+    <div class="background-stars"></div>
+    <div class="background-glow glow-a"></div>
+    <div class="background-glow glow-b"></div>
+
+    @if (Model is null)
+    {
+        <main class="landing-page" data-parallax-root>
+            <section class="hero" id="hero">
+                <div class="hero-content" data-depth="0.08">
+                    <span class="chip">AI + Astrology + Human Curiosity</span>
+                    <h1>AI-BABA-G — Decode Your Cosmic Blueprint</h1>
+                    <p>Powered by AI. Inspired by Astrology. Built for Humans.</p>
+                    <div class="hero-cta-group">
+                        <a href="/auth/google" class="btn btn-primary">✅ Continue with Gmail</a>
+                    </div>
+                    @await Html.PartialAsync("_AuthError", authError)
+                </div>
+                <div class="hero-visual" aria-hidden="true" data-depth="0.14">
+                    <div class="planet planet-main"></div>
+                    <div class="planet planet-secondary"></div>
+                    <div class="energy-ring"></div>
+                    <div class="energy-ring ring-2"></div>
+                </div>
+            </section>
+
+            <section class="trust-grid" id="trust">
+                <article class="trust-card"><span>🛡️</span><h3>No spam</h3><p>Zero promo blasts. Pure cosmic fun.</p></article>
+                <article class="trust-card"><span>📷</span><h3>No images stored</h3><p>Camera vibe is optional and ephemeral.</p></article>
+                <article class="trust-card"><span>🤖</span><h3>AI-powered, privacy-first</h3><p>Data used only to personalize your moment.</p></article>
+                <article class="trust-card"><span>🔐</span><h3>Your data stays yours</h3><p>You can leave and clear your session anytime.</p></article>
+            </section>
+
+            <section class="guest-login">
+                <h2>Local Dev / Guest Mode</h2>
+                <p>Use this in local debug when Google OAuth is not configured.</p>
+                <form method="post" action="/auth/guest" class="guest-form">
+                    @Html.AntiForgeryToken()
+                    <label>Name<input type="text" name="name" placeholder="Guest Explorer" /></label>
+                    <label>Date of birth<input type="date" name="dob" /></label>
+                    <button type="submit" class="btn btn-soft">Enter as Guest</button>
+                </form>
+            </section>
+
+            <section class="logo-concept">
+                <h2>AI-BABA-G Brand Mark</h2>
+                <div class="logo-preview">
+                    <div class="logo-icon">✦</div>
+                    <div>
+                        <strong>AI-BABA-G</strong>
+                        <p>Cosmic intelligence. Friendly trust.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    }
+    else
+    {
+        <main class="experience-page" data-parallax-root>
+            <header class="topbar" data-depth="0.04">
+                <div class="brand-inline">
+                    <div class="logo-icon small">✦</div>
+                    <span>AI-BABA-G</span>
+                </div>
+                <form method="post" action="/auth/logout">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-ghost">Logout</button>
+                </form>
+            </header>
+
+            <section class="card welcome-card" id="welcome">
+                <img class="avatar" src="@Model.AvatarUrl" alt="@Model.Name" referrerpolicy="no-referrer" />
+                <div>
+                    <h1>@Model.Greeting</h1>
+                    <p><strong>📍</strong> @Model.LocationLabel · <strong>♈</strong> @Model.ZodiacSign · <strong>🎂</strong> @Model.BirthDateDisplay</p>
+                    <p class="muted">Data use: your name, DOB, and city power personalized cosmic visuals only.</p>
+                </div>
+            </section>
+
+            <section class="controls card">
+                <form method="post" action="/home/refresh" id="refreshForm" class="controls-grid">
+                    @Html.AntiForgeryToken()
+                    <label>Mood mode
+                        <select name="mood" id="moodSelect">
+                            <option value="">Auto</option>
+                            <option value="calm">Calm</option>
+                            <option value="hype">Hype</option>
+                            <option value="focus">Focus</option>
+                            <option value="chaos">Chaos</option>
+                            <option value="zen">Zen</option>
+                        </select>
+                    </label>
+                    <label>Date of birth
+                        <input type="date" name="dob" />
+                    </label>
+                    <input type="hidden" name="cameraEnabled" id="cameraEnabled" value="false" />
+                    <div class="control-actions">
+                        <button type="button" class="btn btn-soft" id="cameraAnalyzeBtn">Use Camera Vibe</button>
+                        <button type="submit" class="btn btn-primary">Refresh Cosmic Story</button>
+                    </div>
+                    <p class="muted tiny">Camera is optional, fun-only, and never stored.</p>
+                </form>
+            </section>
+
+            <section class="card energy-card" id="current-mode">
+                <h2>🌊 Today’s Energy: @Model.TodayEnergy</h2>
+                <p>@Model.EnergyLine</p>
+            </section>
+
+            <section class="card spirit-card" id="spirit-animal">
+                <div>
+                    <h2>🐯 Spirit Animal: @Model.SpiritAnimal</h2>
+                    <p>@Model.SpiritLine</p>
+                    <small>@Model.HoroscopeSummary</small>
+                </div>
+                <div class="spirit-visual" aria-hidden="true">@Model.SpiritAnimal.Substring(0, 1)</div>
+            </section>
+
+            <section class="grid-3" id="food-energy">
+                @foreach (var food in Model.FoodSuggestions)
+                {
+                    <article class="card visual-card">
+                        <img src="@food.ImageUrl" alt="@food.Label" loading="lazy" />
+                        <div class="overlay">@food.Emoji @food.Label</div>
+                    </article>
+                }
+            </section>
+
+            <section class="places" id="places">
+                <h2>📍 Places You Should Visit</h2>
+                <div class="grid-4">
+                    @foreach (var place in Model.PlaceSuggestions)
+                    {
+                        <article class="card visual-card compact">
+                            <img src="@place.ImageUrl" alt="@place.Name" loading="lazy" />
+                            <div class="overlay">@place.Icon @place.Category · @place.Name</div>
+                        </article>
+                    }
+                </div>
+            </section>
+
+            <section class="life-flow" id="life-flow">
+                <h2>Life Flow</h2>
+                <div class="flow-grid">
+                    @foreach (var area in Model.LifeFlow)
+                    {
+                        <article class="flow-item" style="--grad:@area.Gradient">
+                            <header>@area.Icon @area.Area</header>
+                            <div class="meter"><span style="width:@area.Score%"></span></div>
+                            <small>@area.Score%</small>
+                        </article>
+                    }
+                </div>
+            </section>
+
+            <section class="personalities" id="famous">
+                <h2>Famous Personalities</h2>
+                <div class="split-grid">
+                    <div>
+                        <h3>Alive</h3>
+                        @foreach (var person in Model.LivingPersonalities)
+                        {
+                            <article class="person-card">
+                                <img src="@person.PhotoUrl" alt="@person.Name" loading="lazy" />
+                                <div>
+                                    <strong>@person.Name</strong>
+                                    <p>@person.Story</p>
+                                    <small>@person.Connection</small>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                    <div>
+                        <h3>From History</h3>
+                        @foreach (var person in Model.HistoricalPersonalities)
+                        {
+                            <article class="person-card">
+                                <img src="@person.PhotoUrl" alt="@person.Name" loading="lazy" />
+                                <div>
+                                    <strong>@person.Name</strong>
+                                    <p>@person.Story</p>
+                                    <small>@person.Connection</small>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <section class="activities" id="suggestions">
+                <h2>🎯 Suggestions for Your Current Mode</h2>
+                <div class="grid-3">
+                    @foreach (var item in Model.Activities)
+                    {
+                        <article class="card activity-card">
+                            <span>@item.Icon</span>
+                            <h4>@item.Type</h4>
+                            <p>@item.Title</p>
+                            <button class="btn btn-ghost">@item.Action</button>
+                        </article>
+                    }
+                </div>
+            </section>
+
+            <section class="trust-grid" id="privacy">
+                @foreach (var bullet in Model.PrivacyTrustBullets)
+                {
+                    <article class="trust-card mini"><span>✅</span><p>@bullet</p></article>
+                }
+            </section>
+        </main>
+    }
+</div>
